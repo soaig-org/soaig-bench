@@ -35,11 +35,18 @@ EOF
 chmod 755 "$work"
 chmod 644 "$work/config.yaml"
 
+# The plugin comes from the marketplace, as for anyone who runs a gateway without a control plane.
+mkdir "$work/plugins"
+docker run --rm --user "$(id -u):$(id -g)" -v "$work/plugins:/plugins" --entrypoint soaigctl "$soaig_image" \
+  plugin install --dir /plugins waf >&2
+chmod -R a+rX "$work/plugins"
+
 docker network create "$network" > /dev/null
 docker run -d --name "$network-upstream" --network "$network" --network-alias upstream --cpuset-cpus "$upstream_cpus" \
   -v "$PWD/upstream.conf:/upstream.conf:ro" "$nginx_image" openresty -c /upstream.conf -g 'daemon off;' > /dev/null
 docker run -d --name "$network-gateway" --network "$network" --network-alias gateway --cpuset-cpus "$gateway_cpus" \
   -e SOAIG_CONFIG=/config.yaml -e SOAIG_WORKERS="$workers" -e SOAIG_ACCESS_LOG=off \
+  -e SOAIG_PLUGINS=bundled,waf -v "$work/plugins:/etc/soaig/plugins:ro" \
   -v "$work/config.yaml:/config.yaml:ro" "$soaig_image" > /dev/null
 
 load() { # SECONDS CONNECTIONS ROUTE OBJECTS

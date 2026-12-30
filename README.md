@@ -66,7 +66,7 @@ A handshake costs much more than the encryption of a request, and more to the cl
 
 ## Cost of the firewall
 
-`waf.sh` sends the same requests to a route without the plugin `waf` and to a route with it, in the mode that blocks:
+`waf.sh` sends the same requests to a route without the plugin `waf` and to a route with it, in the mode that blocks. It installs the last version of the plugin from the [marketplace](https://github.com/soaig-org/soaig-marketplace), so it needs access to the Internet:
 
 ```bash
 ./waf.sh 15 3
