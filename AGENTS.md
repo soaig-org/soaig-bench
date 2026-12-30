@@ -1,6 +1,6 @@
 # Soaig benchmark, instructions for coding agents
 
-The scripts that measure [Soaig](https://github.com/soaig-org/soaig-core), and that compare it with other gateways. They only use published images, never the code of soaig-core.
+The scripts that measure [Soaig](https://github.com/soaig-org/soaig-core), and that compare it with other gateways. They only use the image of the gateway, published or built from soaig-core, never its code.
 
 ## Structure
 

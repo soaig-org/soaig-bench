@@ -67,3 +67,25 @@ jobs:
         run: ./test.sh "$SCRIPT"
         env:
           SCRIPT: ${{ matrix.script }}
+
+  # Soaig is measured before each release, from its sources.
+  next-version:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          repository: soaig-org/soaig-core
+          path: core
+      - name: Build the gateway of soaig-core
+        run: docker build --quiet --file core/docker/gateway.Dockerfile --tag soaig-gateway core
+      - name: Every measure is there, without an error
+        run: GATEWAYS=soaig ./test.sh
+        env:
+          SOAIG_GATEWAY_IMAGE: soaig-gateway

@@ -24,8 +24,13 @@ check() { # SCRIPT MEASURES RESULTS: how many of them it must print, RESULTS for
 for script in "$@"; do
   case $script in
     run) check run 8 3 ;;
-    # Without the scenario that Traefik does not have.
-    compare) check compare "$((3 * $(echo "${GATEWAYS:-soaig kong apisix traefik tyk higress}" | wc -w) - 1))" 0 ;;
+    compare)
+      gateways=${GATEWAYS:-soaig kong apisix traefik tyk higress}
+      measures=$((3 * $(echo "$gateways" | wc -w)))
+      # It has no result in the last scenario.
+      case $gateways in *traefik*) measures=$((measures - 1)) ;; esac
+      check compare "$measures" 0
+      ;;
     tls) check tls 8 8 ;;
     waf) check waf 12 3 ;;
     *) echo "Unknown script: $script" >&2; exit 2 ;;

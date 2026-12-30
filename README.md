@@ -86,7 +86,7 @@ To run the checks before each commit and push, install [lefthook](https://github
 
 After a release of soaig-core, put its version and its digest in [`common.sh`](common.sh).
 
-The scripts were in the folder `bench/` of soaig-core until version 0.12.0. To repeat an older measure exactly, take them there, at the tag of its version.
+The scripts were in the folder `bench/` of soaig-core until version 0.11.0. To repeat an older measure exactly, take them there, at the tag of its version.
 
 ## License
 
