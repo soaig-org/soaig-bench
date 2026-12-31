@@ -2,7 +2,7 @@
 # Images and functions of the scripts, which source it from the root of the repository.
 # shellcheck disable=SC2034 # The scripts use the images.
 
-soaig_image=${SOAIG_GATEWAY_IMAGE:-ltoinel/soaig-gateway:0.11.0@sha256:2ea2e256c16445893068259c75c112c61e18f75683069f8cbe48c493a1674477}
+soaig_image=${SOAIG_GATEWAY_IMAGE:-ghcr.io/soaig-org/soaig-gateway:0.12.0@sha256:98941a62b212b808c4dbaeb03ca1a04410b2539fe30af79d844a475afdaeedcb}
 kong_image=kong:3.9@sha256:f39e2df1b00f104c8c430f423e6753b669a901da7bb420803524dafdf6594683
 nginx_image=openresty/openresty:1.31.9.1-2-alpine@sha256:604c8c67ac5531f564c4ad282a8c3bb137c5a5ecb6caefb6e4354fae9d96b637
 
